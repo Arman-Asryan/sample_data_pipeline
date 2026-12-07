@@ -1,0 +1,25 @@
+[project]
+name = "ds206-project2-dimensional-pipeline"
+version = "1.0.0"
+description = "Production-grade dimensional data pipeline (Northwind -> ORDER_DDS on SQL Server)"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "pydantic>=2.8,<3",
+    "pyodbc>=5.1,<6",
+    "openpyxl>=3.1,<4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2,<9",
+    "pytest-cov>=5,<7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: end-to-end tests that need the dockerized SQL Server (docker compose up -d)",
+]

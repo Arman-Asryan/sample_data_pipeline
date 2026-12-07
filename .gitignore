@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+logs/*.txt
+logs/*.txt.*
+.idea/
+
+# course handout (not ours to publish)
+instruction/*.pdf
